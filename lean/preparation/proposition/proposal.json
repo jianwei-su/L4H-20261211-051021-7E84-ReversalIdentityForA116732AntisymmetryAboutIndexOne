@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $u_0=u_1=u_2=0$, $u_3=1$ and $u_n=u_{n-1}+u_{n-2}+u_{n-3}-u_{n-4}$ for $n\\ge4$. The recurrence extends uniquely to a sequence $u:\\mathbb Z\\to\\mathbb Z$ satisfying it for all integers $n$ (it can be run backwards because the coefficient of $u_{n-4}$ is invertible), giving for example $u_{-1}=-1$. For this extension, $u_n=-u_{2-n}$ for all $n\\in\\mathbb Z$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- u_0 = u_1 = u_2 = 0, u_3 = 1, u_n = u_{n-1} + u_{n-2} + u_{n-3} - u_{n-4} (A116732),\n-- extended to all integer indices by the same recurrence (invertible last coefficient)\ndef IsExtU (u : ℤ → ℤ) : Prop :=\n  u 0 = 0 ∧ u 1 = 0 ∧ u 2 = 0 ∧ u 3 = 1 ∧\n    ∀ n : ℤ, u n = u (n - 1) + u (n - 2) + u (n - 3) - u (n - 4)\n\ndef wishpool_target_prop : Prop :=\n  (∃! u : ℤ → ℤ, IsExtU u) ∧ ∀ u : ℤ → ℤ, IsExtU u → ∀ n : ℤ, u n = - u (2 - n)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-943e969da60967d71f41ffd581a055a0ba667e68",
+  "reading": {
+    "en": {
+      "contribution": "The characteristic polynomial, of degree four with coefficients one, minus one, minus one, minus one, one, is palindromic. Hence the sequence whose value at each index is the negative of the original value at two minus that index satisfies the same recurrence and the same four initial values, and uniqueness of solutions of the recurrence gives equality.",
+      "credit": "The identity was recorded by Michael Somos (July 25, 2025) in A116732, revision 33, FORMULA. The proof in this paper is by Haobo Ma and Wenlin Zhang.",
+      "motivation": "The sequence A116732 is the unrounded linear companion of A400645. A symmetry about index 1 of its two-sided extension reflects the palindromic structure of the characteristic polynomial.",
+      "statement": "Let $u_0=u_1=u_2=0$, $u_3=1$ and $u_n=u_{n-1}+u_{n-2}+u_{n-3}-u_{n-4}$ for $n\\ge4$. The recurrence extends uniquely to a sequence $u:\\mathbb Z\\to\\mathbb Z$ satisfying it for all integers $n$ (it can be run backwards because the coefficient of $u_{n-4}$ is invertible), giving for example $u_{-1}=-1$. For this extension, $u_n=-u_{2-n}$ for all $n\\in\\mathbb Z$.",
+      "title": "Reversal identity for A116732: antisymmetry about index one"
+    },
+    "zh": {
+      "contribution": "特征多项式为四次，系数依次为一、负一、负一、负一、一，是回文的。因此，在每个下标处取原序列在「二减该下标」处之值的相反数所得的序列满足同一递推与同样的四个初值，由递推解的唯一性得到相等。",
+      "credit": "该恒等式由 Michael Somos 于 2025 年 7 月 25 日记录在 A116732 第 33 版的 FORMULA 栏中。本文中的证明由 Haobo Ma 与 Wenlin Zhang 给出。",
+      "motivation": "序列 A116732 是 A400645 的不取整线性伴随序列。其双向延拓关于下标 1 的对称性反映了特征多项式的回文结构。",
+      "statement": "令 $u_0=u_1=u_2=0$，$u_3=1$，当 $n\\ge4$ 时 $u_n=u_{n-1}+u_{n-2}+u_{n-3}-u_{n-4}$。该递推唯一地延拓为 $u:\\mathbb Z\\to\\mathbb Z$，对所有整数 $n$ 成立（因 $u_{n-4}$ 的系数可逆，可向后递推），例如得到 $u_{-1}=-1$。对这一延拓，对所有 $n\\in\\mathbb Z$ 有 $u_n=-u_{2-n}$。",
+      "title": "A116732 的反射恒等式：关于下标一的反对称性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-051021-7E84-ReversalIdentityForA116732AntisymmetryAboutIndexOne",
+  "review_scope": {
+    "boundary_cases": "n=1 gives u_1=-u_1 so u_1=0, consistent; n=2 gives u_2=-u_0.",
+    "correspondence": {
+      "conclusion": "u_n = -u_{2-n} for all integers n.",
+      "correspondence": "IsExtU fixes u_0..u_3=0,0,0,1 and imposes the recurrence for every integer n, which forces u_{-1}=-1 and the unique two-sided extension; ∃! encodes 'the unique extension'. The identity u n = -u(2-n) for all n is the corollary.",
+      "definitions": "u_0=u_1=u_2=0, u_3=1, u_n=u_{n-1}+u_{n-2}+u_{n-3}-u_{n-4} for n>=4, extended to all integers by the same recurrence (valid since the last coefficient is invertible), giving u_{-1}=-1.",
+      "hypotheses": "The four initial values and the recurrence for all integers.",
+      "reviewer": "site-review-sQsjYMGDSDeAlVboqkp5J4-eKvL5jNMQV4TfFlJBf8U",
+      "scope": "Original curated target direct-a72f16ff5291d1983e087108 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $u_0=u_1=u_2=0$, $u_3=1$ and $u_n=u_{n-1}+u_{n-2}+u_{n-3}-u_{n-4}$ for $n\\ge4$. The recurrence extends uniquely to a sequence $u:\\mathbb Z\\to\\mathbb Z$ satisfying it for all integers $n$ (it can be run backwards because the coefficient of $u_{n-4}$ is invertible), giving for example $u_{-1}=-1$. For this extension, $u_n=-u_{2-n}$ for all $n\\in\\mathbb Z$."
+    },
+    "dependencies": "Palindromic characteristic polynomial and uniqueness of recurrence solutions.",
+    "domains": "u:ℤ→ℤ.",
+    "nonvacuity": "u_{-1}=u_3... computed from the recurrence; the seed (0,0,0,1) is explicit.",
+    "preparer": "site-publication-943e969da60967d71f41ffd581a055a0ba667e68",
+    "reviewer": "site-review-sQsjYMGDSDeAlVboqkp5J4-eKvL5jNMQV4TfFlJBf8U",
+    "source_sha256": "32a2bb0dd0e8aec5be016cf68a6a1d734464b449539be562eeb12fe9603bb98a",
+    "target_digest": "848b6227c56b0368643a463e711cab6ba91f6f394aa29a176daa74953fbf25e9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 1135–1137",
+    "path": "README.md",
+    "prior_credit": "The identity was recorded by Michael Somos (July 25, 2025) in A116732, revision 33, FORMULA. The proof in this paper is by Haobo Ma and Wenlin Zhang.",
+    "revision": "943e969da60967d71f41ffd581a055a0ba667e68",
+    "sha256": "32a2bb0dd0e8aec5be016cf68a6a1d734464b449539be562eeb12fe9603bb98a"
+  },
+  "source_digest": "32a2bb0dd0e8aec5be016cf68a6a1d734464b449539be562eeb12fe9603bb98a",
+  "sources": {
+    "README.md": {
+      "sha256": "32a2bb0dd0e8aec5be016cf68a6a1d734464b449539be562eeb12fe9603bb98a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- u_0 = u_1 = u_2 = 0, u_3 = 1, u_n = u_{n-1} + u_{n-2} + u_{n-3} - u_{n-4} (A116732),\n-- extended to all integer indices by the same recurrence (invertible last coefficient)\ndef IsExtU (u : ℤ → ℤ) : Prop :=\n  u 0 = 0 ∧ u 1 = 0 ∧ u 2 = 0 ∧ u 3 = 1 ∧\n    ∀ n : ℤ, u n = u (n - 1) + u (n - 2) + u (n - 3) - u (n - 4)\n\ndef wishpool_target_prop : Prop :=\n  (∃! u : ℤ → ℤ, IsExtU u) ∧ ∀ u : ℤ → ℤ, IsExtU u → ∀ n : ℤ, u n = - u (2 - n)\n",
+    "state": "preparing",
+    "target_digest": "848b6227c56b0368643a463e711cab6ba91f6f394aa29a176daa74953fbf25e9"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 gives u_1=-u_1 so u_1=0, consistent; n=2 gives u_2=-u_0.\n\nRetained upstream correspondence argument: IsExtU fixes u_0..u_3=0,0,0,1 and imposes the recurrence for every integer n, which forces u_{-1}=-1 and the unique two-sided extension; ∃! encodes 'the unique extension'. The identity u n = -u(2-n) for all n is the corollary.",
+      "clause": "curated-target",
+      "conclusion": "u_n = -u_{2-n} for all integers n.\n\nRetained upstream correspondence argument: IsExtU fixes u_0..u_3=0,0,0,1 and imposes the recurrence for every integer n, which forces u_{-1}=-1 and the unique two-sided extension; ∃! encodes 'the unique extension'. The identity u n = -u(2-n) for all n is the corollary.",
+      "definitions": "u_0=u_1=u_2=0, u_3=1, u_n=u_{n-1}+u_{n-2}+u_{n-3}-u_{n-4} for n>=4, extended to all integers by the same recurrence (valid since the last coefficient is invertible), giving u_{-1}=-1.\n\nRetained upstream correspondence argument: IsExtU fixes u_0..u_3=0,0,0,1 and imposes the recurrence for every integer n, which forces u_{-1}=-1 and the unique two-sided extension; ∃! encodes 'the unique extension'. The identity u n = -u(2-n) for all n is the corollary.",
+      "dependencies": "Palindromic characteristic polynomial and uniqueness of recurrence solutions.\n\nRetained upstream correspondence argument: IsExtU fixes u_0..u_3=0,0,0,1 and imposes the recurrence for every integer n, which forces u_{-1}=-1 and the unique two-sided extension; ∃! encodes 'the unique extension'. The identity u n = -u(2-n) for all n is the corollary.",
+      "hypotheses": "The four initial values and the recurrence for all integers.\n\nRetained upstream correspondence argument: IsExtU fixes u_0..u_3=0,0,0,1 and imposes the recurrence for every integer n, which forces u_{-1}=-1 and the unique two-sided extension; ∃! encodes 'the unique extension'. The identity u n = -u(2-n) for all n is the corollary.",
+      "nonvacuity": "u_{-1}=u_3... computed from the recurrence; the seed (0,0,0,1) is explicit.\n\nRetained upstream correspondence argument: IsExtU fixes u_0..u_3=0,0,0,1 and imposes the recurrence for every integer n, which forces u_{-1}=-1 and the unique two-sided extension; ∃! encodes 'the unique extension'. The identity u n = -u(2-n) for all n is the corollary.",
+      "quantifiers": "There is a unique integer-indexed extension, and for every n in ℤ, u_n=-u_{2-n}.\n\nRetained upstream correspondence argument: IsExtU fixes u_0..u_3=0,0,0,1 and imposes the recurrence for every integer n, which forces u_{-1}=-1 and the unique two-sided extension; ∃! encodes 'the unique extension'. The identity u n = -u(2-n) for all n is the corollary.",
+      "scope_and_credit": "Original curated target direct-a72f16ff5291d1983e087108 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted. The identity was recorded by Michael Somos (July 25, 2025) in A116732, revision 33, FORMULA. The proof in this paper is by Haobo Ma and Wenlin Zhang.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c592e44a5b205b276b2d16e477da99eee7b6c1246d5c5ebc5edc72acedcf1944",
+  "repository": "lean4human/L4H-20261211-051021-7E84-ReversalIdentityForA116732AntisymmetryAboutIndexOne",
+  "reviewer_operation": "site-review-sQsjYMGDSDeAlVboqkp5J4-eKvL5jNMQV4TfFlJBf8U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Reused the existing Mathesis independent curation audit verbatim; no fresh model review. Catalog 7ea1d4b5561fbbe20736382d6615dba2f8cb0817 prepared-batch/bernath-a400645-consecutive-ratio.json, original source 23de23a646ef87f6cc28494851b6c56a6d3b64a3 at quote_1: bytes 48640..48807 sha256 97047dcfe3d876ca94b6284f59261ddb3246b794463ffc7c0a494da23d0bec6e, Target 848b6227c56b0368643a463e711cab6ba91f6f394aa29a176daa74953fbf25e9. Upstream audit 98185643020a12032ab0d25b80b5d1a327a70f828258c1b2a561069f6ad13f1b. Source and Target bytes and bilingual statements match the receiver frozen version. Existing audit argument: IsExtU fixes u_0..u_3=0,0,0,1 and imposes the recurrence for every integer n, which forces u_{-1}=-1 and the unique two-sided extension; ∃! encodes 'the unique extension'. The identity u n = -u(2-n) for all n is the corollary. The reading notes state the published plain-language wording of the curated motivation, contribution and credit; statements, Target and audit are unchanged.",
+  "source_digest": "32a2bb0dd0e8aec5be016cf68a6a1d734464b449539be562eeb12fe9603bb98a",
+  "target_id": "proposition"
+}
