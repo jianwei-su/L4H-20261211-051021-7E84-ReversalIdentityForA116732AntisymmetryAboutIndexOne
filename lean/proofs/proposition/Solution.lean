@@ -4,8 +4,8 @@ import Target
 A116732 extended to all integers: existence, uniqueness and the reversal
 identity `u n = - u (2 - n)`.
 
-* Existence: run the recurrence forward from `u 0, …, u 3` (`fwd`) and backward
-  from `u 3, u 2, u 1, u 0` (`bwd k = u (3 - k)`). The characteristic polynomial
+* Existence: run the recurrence forward from `u 0, …, u 3` (`a116732_fwd`) and backward
+  from `u 3, u 2, u 1, u 0` (`a116732_bwd k = u (3 - k)`). The characteristic polynomial
   `x^4 - x^3 - x^2 - x + 1` is palindromic, so the backward sequence obeys the
   same recurrence.
 * Uniqueness: two solutions agree on `0, 1, 2, 3`, hence on every index by
@@ -14,39 +14,37 @@ identity `u n = - u (2 - n)`.
   with the same initial values because `u (-1) = -1`; uniqueness finishes.
 -/
 
-namespace A116732Solution
-
 /-- The recurrence run forward on `ℕ`. -/
-def fwd : ℕ → ℤ
+def a116732_fwd : ℕ → ℤ
   | 0 => 0
   | 1 => 0
   | 2 => 0
   | 3 => 1
-  | n + 4 => fwd (n + 3) + fwd (n + 2) + fwd (n + 1) - fwd n
+  | n + 4 => a116732_fwd (n + 3) + a116732_fwd (n + 2) + a116732_fwd (n + 1) - a116732_fwd n
 
-/-- The recurrence run backward: `bwd k` is the value at index `3 - k`. -/
-def bwd : ℕ → ℤ
+/-- The recurrence run backward: `a116732_bwd k` is the value at index `3 - k`. -/
+def a116732_bwd : ℕ → ℤ
   | 0 => 1
   | 1 => 0
   | 2 => 0
   | 3 => 0
-  | n + 4 => bwd (n + 3) + bwd (n + 2) + bwd (n + 1) - bwd n
+  | n + 4 => a116732_bwd (n + 3) + a116732_bwd (n + 2) + a116732_bwd (n + 1) - a116732_bwd n
 
 /-- The two-sided sequence. -/
-def U (n : ℤ) : ℤ := if 0 ≤ n then fwd n.toNat else bwd (3 - n).toNat
+def a116732_U (n : ℤ) : ℤ := if 0 ≤ n then a116732_fwd n.toNat else a116732_bwd (3 - n).toNat
 
-lemma U_nat (k : ℕ) : U k = fwd k := by
-  simp [U]
+lemma a116732_U_nat (k : ℕ) : a116732_U k = a116732_fwd k := by
+  simp [a116732_U]
 
-lemma U_three_sub (k : ℕ) : U (3 - k) = bwd k := by
-  unfold U
+lemma a116732_U_three_sub (k : ℕ) : a116732_U (3 - k) = a116732_bwd k := by
+  unfold a116732_U
   split_ifs with hk
   · have hk' : k ≤ 3 := by omega
     interval_cases k <;> rfl
   · rw [show (3 : ℤ) - (3 - (k : ℤ)) = (k : ℤ) by ring]
     simp
 
-lemma U_rec (n : ℤ) : U n = U (n - 1) + U (n - 2) + U (n - 3) - U (n - 4) := by
+lemma a116732_U_rec (n : ℤ) : a116732_U n = a116732_U (n - 1) + a116732_U (n - 2) + a116732_U (n - 3) - a116732_U (n - 4) := by
   by_cases hn : 4 ≤ n
   · obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = (m : ℤ) + 4 :=
       ⟨(n - 4).toNat, by rw [Int.toNat_of_nonneg (by omega)]; ring⟩
@@ -55,7 +53,7 @@ lemma U_rec (n : ℤ) : U n = U (n - 1) + U (n - 2) + U (n - 3) - U (n - 4) := b
       show (m : ℤ) + 4 - 3 = ((m + 1 : ℕ) : ℤ) by push_cast; ring,
       show (m : ℤ) + 4 - 4 = ((m : ℕ) : ℤ) by ring,
       show (m : ℤ) + 4 = ((m + 4 : ℕ) : ℤ) by push_cast; ring]
-    simp only [U_nat]
+    simp only [a116732_U_nat]
     rfl
   · obtain ⟨k, rfl⟩ : ∃ k : ℕ, n = 3 - (k : ℤ) :=
       ⟨(3 - n).toNat, by rw [Int.toNat_of_nonneg (by omega)]; ring⟩
@@ -63,15 +61,15 @@ lemma U_rec (n : ℤ) : U n = U (n - 1) + U (n - 2) + U (n - 3) - U (n - 4) := b
       show (3 : ℤ) - k - 2 = 3 - ((k + 2 : ℕ) : ℤ) by push_cast; ring,
       show (3 : ℤ) - k - 3 = 3 - ((k + 3 : ℕ) : ℤ) by push_cast; ring,
       show (3 : ℤ) - k - 4 = 3 - ((k + 4 : ℕ) : ℤ) by push_cast; ring]
-    simp only [U_three_sub]
-    have h4 : bwd (k + 4) = bwd (k + 3) + bwd (k + 2) + bwd (k + 1) - bwd k := rfl
+    simp only [a116732_U_three_sub]
+    have h4 : a116732_bwd (k + 4) = a116732_bwd (k + 3) + a116732_bwd (k + 2) + a116732_bwd (k + 1) - a116732_bwd k := rfl
     linarith
 
-lemma U_isExt : IsExtU U :=
-  ⟨by decide, by decide, by decide, by decide, U_rec⟩
+lemma a116732_U_isExt : IsExtU a116732_U :=
+  ⟨by decide, by decide, by decide, by decide, a116732_U_rec⟩
 
 /-- Two solutions of the recurrence with the same four initial values coincide. -/
-lemma uniq {u v : ℤ → ℤ} (hu : IsExtU u) (hv : IsExtU v) : u = v := by
+lemma a116732_uniq {u v : ℤ → ℤ} (hu : IsExtU u) (hv : IsExtU v) : u = v := by
   obtain ⟨hu0, hu1, hu2, hu3, hur⟩ := hu
   obtain ⟨hv0, hv1, hv2, hv3, hvr⟩ := hv
   have hnat : ∀ k : ℕ, u k = v k := by
@@ -125,7 +123,7 @@ lemma uniq {u v : ℤ → ℤ} (hu : IsExtU u) (hv : IsExtU v) : u = v := by
     exact hneg k
 
 /-- The reflected sequence `n ↦ - u (2 - n)` is again an extended A116732. -/
-lemma reflect_isExt {u : ℤ → ℤ} (hu : IsExtU u) : IsExtU (fun n => - u (2 - n)) := by
+lemma a116732_reflect_isExt {u : ℤ → ℤ} (hu : IsExtU u) : IsExtU (fun n => - u (2 - n)) := by
   obtain ⟨h0, h1, h2, h3, hr⟩ := hu
   have hm1 : u (-1) = -1 := by
     have e := hr 3
@@ -145,10 +143,8 @@ lemma reflect_isExt {u : ℤ → ℤ} (hu : IsExtU u) : IsExtU (fun n => - u (2 
       show (2 : ℤ) - (n - 4) - 4 = 2 - n by ring] at e
     linarith
 
-end A116732Solution
 
-open A116732Solution in
 theorem wishpool_solution : wishpool_target_prop := by
-  refine ⟨⟨U, U_isExt, fun v hv => uniq hv U_isExt⟩, ?_⟩
+  refine ⟨⟨a116732_U, a116732_U_isExt, fun v hv => a116732_uniq hv a116732_U_isExt⟩, ?_⟩
   intro u hu n
-  exact congrFun (uniq hu (reflect_isExt hu)) n
+  exact congrFun (a116732_uniq hu (a116732_reflect_isExt hu)) n
