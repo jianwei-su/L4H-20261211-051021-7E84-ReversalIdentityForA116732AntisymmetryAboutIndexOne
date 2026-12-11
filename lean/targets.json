@@ -24,6 +24,30 @@
           "value": "序列 A116732 是 A400645 的不取整线性伴随序列。其双向延拓关于下标 1 的对称性反映了特征多项式的回文结构。\n\n特征多项式为四次，系数依次为一、负一、负一、负一、一，是回文的。因此，在每个下标处取原序列在「二减该下标」处之值的相反数所得的序列满足同一递推与同样的四个初值，由递推解的唯一性得到相等。"
         }
       },
+      "review": {
+        "boundary_cases": "n=1 gives u_1=-u_1 so u_1=0, consistent; n=2 gives u_2=-u_0.",
+        "correspondence": {
+          "conclusion": "u_n = -u_{2-n} for all integers n.",
+          "correspondence": "IsExtU fixes u_0..u_3=0,0,0,1 and imposes the recurrence for every integer n, which forces u_{-1}=-1 and the unique two-sided extension; ∃! encodes 'the unique extension'. The identity u n = -u(2-n) for all n is the corollary.",
+          "definitions": "u_0=u_1=u_2=0, u_3=1, u_n=u_{n-1}+u_{n-2}+u_{n-3}-u_{n-4} for n>=4, extended to all integers by the same recurrence (valid since the last coefficient is invertible), giving u_{-1}=-1.",
+          "hypotheses": "The four initial values and the recurrence for all integers.",
+          "reviewer": "site-review-sQsjYMGDSDeAlVboqkp5J4-eKvL5jNMQV4TfFlJBf8U",
+          "scope": "Original curated target direct-a72f16ff5291d1983e087108 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $u_0=u_1=u_2=0$, $u_3=1$ and $u_n=u_{n-1}+u_{n-2}+u_{n-3}-u_{n-4}$ for $n\\ge4$. The recurrence extends uniquely to a sequence $u:\\mathbb Z\\to\\mathbb Z$ satisfying it for all integers $n$ (it can be run backwards because the coefficient of $u_{n-4}$ is invertible), giving for example $u_{-1}=-1$. For this extension, $u_n=-u_{2-n}$ for all $n\\in\\mathbb Z$."
+        },
+        "dependencies": "Palindromic characteristic polynomial and uniqueness of recurrence solutions.",
+        "domains": "u:ℤ→ℤ.",
+        "evidence": {
+          "audit_sha256": "4bd8bc9e1cb7b54be622a88e70d47a4dbfd5f2d097cd0ae28497ecfe4b6f48bd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c592e44a5b205b276b2d16e477da99eee7b6c1246d5c5ebc5edc72acedcf1944"
+        },
+        "nonvacuity": "u_{-1}=u_3... computed from the recurrence; the seed (0,0,0,1) is explicit.",
+        "preparer": "site-publication-943e969da60967d71f41ffd581a055a0ba667e68",
+        "reviewer": "site-review-sQsjYMGDSDeAlVboqkp5J4-eKvL5jNMQV4TfFlJBf8U",
+        "source_sha256": "32a2bb0dd0e8aec5be016cf68a6a1d734464b449539be562eeb12fe9603bb98a",
+        "target_digest": "848b6227c56b0368643a463e711cab6ba91f6f394aa29a176daa74953fbf25e9"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "943e969da60967d71f41ffd581a055a0ba667e68",
         "sha256": "32a2bb0dd0e8aec5be016cf68a6a1d734464b449539be562eeb12fe9603bb98a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "848b6227c56b0368643a463e711cab6ba91f6f394aa29a176daa74953fbf25e9"
     }
   }
