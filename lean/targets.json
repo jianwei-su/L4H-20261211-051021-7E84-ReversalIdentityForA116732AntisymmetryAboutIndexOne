@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-051021-7E84-ReversalIdentityForA116732AntisymmetryAboutIndexOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $u_0=u_1=u_2=0$, $u_3=1$ and $u_n=u_{n-1}+u_{n-2}+u_{n-3}-u_{n-4}$ for $n\\ge4$. The recurrence extends uniquely to a sequence $u:\\mathbb Z\\to\\mathbb Z$ satisfying it for all integers $n$ (it can be run backwards because the coefficient of $u_{n-4}$ is invertible), giving for example $u_{-1}=-1$. For this extension, $u_n=-u_{2-n}$ for all $n\\in\\mathbb Z$.",
+          "title": "Reversal identity for A116732: antisymmetry about index one",
+          "value": "The sequence A116732 is the unrounded linear companion of A400645. A symmetry about index 1 of its two-sided extension reflects the palindromic structure of the characteristic polynomial.\n\nThe characteristic polynomial, of degree four with coefficients one, minus one, minus one, minus one, one, is palindromic. Hence the sequence whose value at each index is the negative of the original value at two minus that index satisfies the same recurrence and the same four initial values, and uniqueness of solutions of the recurrence gives equality."
+        },
+        "zh": {
+          "statement": "令 $u_0=u_1=u_2=0$，$u_3=1$，当 $n\\ge4$ 时 $u_n=u_{n-1}+u_{n-2}+u_{n-3}-u_{n-4}$。该递推唯一地延拓为 $u:\\mathbb Z\\to\\mathbb Z$，对所有整数 $n$ 成立（因 $u_{n-4}$ 的系数可逆，可向后递推），例如得到 $u_{-1}=-1$。对这一延拓，对所有 $n\\in\\mathbb Z$ 有 $u_n=-u_{2-n}$。",
+          "title": "A116732 的反射恒等式：关于下标一的反对称性",
+          "value": "序列 A116732 是 A400645 的不取整线性伴随序列。其双向延拓关于下标 1 的对称性反映了特征多项式的回文结构。\n\n特征多项式为四次，系数依次为一、负一、负一、负一、一，是回文的。因此，在每个下标处取原序列在「二减该下标」处之值的相反数所得的序列满足同一递推与同样的四个初值，由递推解的唯一性得到相等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 1135–1137",
+        "path": "README.md",
+        "prior_credit": "The identity was recorded by Michael Somos (July 25, 2025) in A116732, revision 33, FORMULA. The proof in this paper is by Haobo Ma and Wenlin Zhang.",
+        "revision": "943e969da60967d71f41ffd581a055a0ba667e68",
+        "sha256": "32a2bb0dd0e8aec5be016cf68a6a1d734464b449539be562eeb12fe9603bb98a"
+      },
+      "state": "preparing",
+      "target_digest": "848b6227c56b0368643a463e711cab6ba91f6f394aa29a176daa74953fbf25e9"
+    }
+  }
 }
